@@ -193,10 +193,10 @@ ApplicationWindow {
                         }
                     }
                     Text {
-                        Layout.preferredHeight: parent.height * 0.2
+                        Layout.preferredHeight: parent.height * 0.3
                         Layout.preferredWidth: parent.width * 0.7
                         Layout.alignment: Qt.AlignHCenter
-                        Layout.margins: 3
+                        Layout.topMargin:parent.height * 0.12
                         text: "132.4 Fm"
                         color: "white"
                         // font.weight: 6900
@@ -210,7 +210,7 @@ ApplicationWindow {
                     RowLayout {
                         id: medisaPlayer
                         Layout.preferredHeight: parent.height * 0.3
-                        Layout.preferredWidth: parent.width * 0.9
+                        Layout.preferredWidth: parent.width
                         Layout.alignment: Qt.AlignHCenter
 
 
@@ -219,8 +219,8 @@ ApplicationWindow {
                             property real pwratio: parent.width*0.25
                             property real phratio: parent.height*0.25
                             Layout.preferredHeight: parent.height * 0.3
-                            Layout.preferredWidth: parent.height * 0.3
-                            Layout.alignment: Qt.AlignVCenter
+                            Layout.preferredWidth: parent.width * 0.3
+                          Layout.alignment:Qt.AlignBaseline
                             ShapePath {
 
                                 strokeWidth: 1
@@ -241,18 +241,18 @@ ApplicationWindow {
                                     }
                                 }
                                 startX: 0
-                                startY: prevShape.pwratio
+                                startY: prevShape.phratio
                                 PathLine {
-                                    x: prevShape.phratio
+                                    x: prevShape.pwratio
                                     y: 0
                                 }
                                 PathLine {
-                                    x: prevShape.phratio
-                                    y: prevShape.pwratio *2
+                                    x: prevShape.pwratio
+                                    y: prevShape.phratio *2
                                 }
                                 PathLine {
                                     x: 0
-                                    y: prevShape.pwratio
+                                    y: prevShape.phratio
                                 }
                                 PathLine {
                                     x: 0
@@ -260,24 +260,26 @@ ApplicationWindow {
                                 }
                                 PathLine {
                                     x: 0
-                                    y: prevShape.pwratio * 2
+                                    y: prevShape.phratio * 2
                                 }
                             }
                         }
-                        property bool play: false
+                        property bool play: true
                         Item {
+                            id:playIcon
+                            property real pwratio: parent.width * 0.25
+                            property real phratio: parent.height * 0.25
                             Layout.preferredHeight: parent.height * 0.3
-                            Layout.preferredWidth: parent.height *0.3
-                            Layout.alignment: Qt.AlignVCenter
+                            Layout.preferredWidth: parent.width *0.3
+                            Layout.alignment:Qt.AlignBaseline
                             MouseArea{
                                 anchors.fill:parent
                                 onClicked: medisaPlayer.play=!medisaPlayer.play
                             }
 
                             Shape {
-                                id:playIcon
-                                property real pwratio: parent.width
-                                property real phratio: parent.height
+                                anchors.left:parent.left
+                                anchors.leftMargin:1
                                 visible: !medisaPlayer.play
                                 ShapePath {
                                     strokeWidth: 1
@@ -320,13 +322,15 @@ ApplicationWindow {
                             Shape {
                                 id:stopIcon
                                 visible: medisaPlayer.play
+                                // anchors.centerIn:parent
+                                // anchors.leftMargin:1
                                 ShapePath {
-                                    strokeWidth: 3
+                                    strokeWidth: 1
                                     strokeColor: "black"
                                     fillGradient: RadialGradient {
-                                        centerX: 50
-                                        centerY: 50
-                                        centerRadius: 100
+                                        centerX: playIcon.pwratio/2
+                                        centerY: playIcon.phratio
+                                        centerRadius: playIcon.phratio *2
                                         focalX: centerX
                                         focalY: centerY
                                         GradientStop {
@@ -342,7 +346,7 @@ ApplicationWindow {
                                             color: "black"
                                         }
                                     }
-                                    startX: 100
+                                    startX: playIcon.pwratio
                                     startY: 0
                                     PathLine {
                                         x: 0
@@ -350,14 +354,14 @@ ApplicationWindow {
                                     }
                                     PathLine {
                                         x: 0
-                                        y: 100
+                                        y: playIcon.phratio *2
                                     }
                                     PathLine {
-                                        x: 100
-                                        y: 100
+                                        x: playIcon.pwratio
+                                        y: playIcon.phratio *2
                                     }
                                     PathLine {
-                                        x: 100
+                                        x: playIcon.pwratio
                                         y: 0
                                     }
                                 }
@@ -365,16 +369,21 @@ ApplicationWindow {
 
 
                         }
-
                         Shape {
+                            id:nextShape
+                            rotation:0
+                            Layout.alignment:Qt.AlignBaseline
+                            property real pwratio: parent.width*0.25
+                            property real phratio: parent.height*0.25
                             Layout.preferredHeight: parent.height * 0.3
-                            Layout.preferredWidth: parent.height * 0.3
-                            Layout.alignment: Qt.AlignVCenter
+                            Layout.preferredWidth: parent.width * 0.3
+                            // Layout.alignment: Qt.AlignVCenter
                             ShapePath {
-                                strokeWidth: 2
+
+                                strokeWidth: 1
                                 strokeColor: "white"
                                 fillGradient: RadialGradient {
-                                    centerX: 10
+                                    centerX: 0
                                     centerY: 50
                                     centerRadius: 100
                                     focalX: centerX
@@ -384,35 +393,35 @@ ApplicationWindow {
                                         color: "blue"
                                     }
                                     GradientStop {
-                                        position: 0.7
+                                        position: 0.3
                                         color: "navy"
                                     }
                                 }
-                                startX: 50
-                                startY: 50
+                                startX: nextShape.pwratio
+                                startY: nextShape.phratio
                                 PathLine {
                                     x: 0
                                     y: 0
                                 }
                                 PathLine {
                                     x: 0
-                                    y: 100
+                                    y: nextShape.phratio *2
                                 }
                                 PathLine {
-                                    x: 50
-                                    y: 50
+                                    x: nextShape.pwratio
+                                    y: nextShape.phratio
                                 }
                                 PathLine {
-                                    x: 50
+                                    x: nextShape.pwratio
                                     y: 0
                                 }
                                 PathLine {
-                                    x: 50
-                                    y: 100
+                                    x: nextShape.pwratio
+                                    y: nextShape.phratio * 2
                                 }
                             }
                         }
-                    }
+                        }
                 }
             }
             Rectangle {
@@ -454,10 +463,11 @@ ApplicationWindow {
                         text: tempCntrl.temp.toFixed(1) + "℃"
                         Layout.alignment:Qt.AlignCenter
                         font.bold:true
-                        font.pixelSize:100
+                        font.pixelSize:parent.width * 0.2
 
                     }
                         Slider{
+                        Layout.preferredWidth:parent.width*0.7
                         Layout.alignment:Qt.AlignCenter
                         from:20
                         to:35
