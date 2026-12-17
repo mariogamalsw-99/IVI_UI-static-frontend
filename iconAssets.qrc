@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/new/icons">
+        <file>bluetooth-svgrepo-com.svg</file>
+        <file>profile-image-round-1326-svgrepo-com.svg</file>
+        <file>sound-svgrepo-com.svg</file>
+        <file>wifi-svgrepo-com.svg</file>
+        <file>home-agreement.png</file>
+        <file>gps-navigation.png</file>
+        <file>music.png</file>
+        <file>phone-call.png</file>
+        <file>settings.png</file>
+    </qresource>
+</RCC>
